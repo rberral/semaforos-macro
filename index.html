@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Semáforos del mercado macro</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="web/estilos.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <h1>Semáforos del mercado macro</h1>
+      <p>Si se encienden varias luces rojas a la vez, puede indicar un cambio de ciclo. Una o dos, un posible bache.</p>
+      <p>Los semáforos están ordenados por prioridad, de mayor a menor importancia: los primeros son los más importantes.</p>
+    </header>
+    <main>
+      <div id="avisos"></div>
+      <div id="resumen"></div>
+      <section aria-label="Luces">
+        <div id="luces" class="rejilla"></div>
+      </section>
+      <div id="parametros"></div>
+    </main>
+    <noscript><p class="aviso">Esta página necesita JavaScript.</p></noscript>
+    <script type="module" src="web/main.js"></script>
+  </body>
+</html>

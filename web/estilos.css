@@ -1,0 +1,139 @@
+:root {
+  --fondo: #f5f6f8;
+  --superficie: #ffffff;
+  --texto: #1b1f24;
+  --suave: #5a6370;
+  --borde: #d6dae0;
+  --verde: #1f7a3a;
+  --ambar: #b26a00;
+  --rojo: #b3261e;
+  --gris: #6b7280;
+  --acento: #1d4ed8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #12151a;
+    --superficie: #1b2027;
+    --texto: #e8ebef;
+    --suave: #a3acb9;
+    --borde: #313844;
+    --verde: #4cc16f;
+    --ambar: #f0a63a;
+    --rojo: #ff6b61;
+    --gris: #9aa3b0;
+    --acento: #7aa2ff;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.cabecera, main { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+.cabecera h1 { margin: 0.5rem 0 0.25rem; font-size: 1.6rem; }
+.cabecera p, .meta { color: var(--suave); margin: 0.25rem 0; font-size: 0.9rem; }
+
+.aviso {
+  background: color-mix(in srgb, var(--ambar) 15%, var(--superficie));
+  border: 1px solid var(--ambar);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+}
+
+.resumen {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-left: 8px solid var(--verde);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+.resumen h2 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+.resumen.estado-bache { border-left-color: var(--ambar); }
+.resumen.estado-cambio { border-left-color: var(--rojo); }
+.cifras { margin: 0.25rem 0; font-weight: 600; }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-top: 6px solid var(--gris);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+.tarjeta.color-verde { border-top-color: var(--verde); }
+.tarjeta.color-ambar { border-top-color: var(--ambar); }
+.tarjeta.color-rojo { border-top-color: var(--rojo); }
+
+.tarjeta header { display: flex; align-items: center; gap: 0.5rem; }
+.tarjeta h3 { margin: 0; font-size: 1rem; flex: 1; }
+.numero {
+  background: var(--borde);
+  border-radius: 999px;
+  padding: 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.pastilla {
+  color: #fff;
+  background: var(--gris);
+  border-radius: 999px;
+  padding: 0.1rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.color-verde .pastilla { background: var(--verde); }
+.color-ambar .pastilla { background: var(--ambar); }
+.color-rojo .pastilla { background: var(--rojo); }
+
+.tarjeta .descripcion { margin: 0.5rem 0 0; color: var(--suave); font-size: 0.85rem; }
+.tarjeta .texto { margin: 0.6rem 0 0.25rem; }
+.tarjeta .explicacion { margin: 0.4rem 0; font-size: 0.85rem; }
+.enlaces { list-style: none; padding: 0; margin: 0.4rem 0; font-size: 0.9rem; }
+a { color: var(--acento); }
+
+details { margin-top: 0.5rem; font-size: 0.9rem; }
+summary { cursor: pointer; color: var(--acento); }
+details ul { padding-left: 1.1rem; }
+
+.parametros { margin-top: 2rem; }
+[hidden] { display: none !important; }
+.parametros .alternar { margin-bottom: 1rem; }
+legend .afecta { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 6px; background: var(--borde); color: var(--suave); font-size: 0.75rem; font-weight: 600; }
+.rejilla-parametros { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+fieldset { border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); }
+legend { font-weight: 700; padding: 0 0.4rem; }
+label { display: grid; gap: 0.2rem; margin: 0.45rem 0; font-size: 0.85rem; }
+input, select {
+  font: inherit;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--fondo);
+  color: var(--texto);
+}
+input[type='checkbox'] { justify-self: start; width: 1.2rem; height: 1.2rem; }
+input[type='file'] { position: absolute; left: -9999px; }
+
+.botones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+button, .boton-archivo {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--acento);
+  background: var(--acento);
+  color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  margin: 0;
+}
+button.secundario, .boton-archivo { background: transparent; color: var(--acento); }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible,
+.boton-archivo:focus-within { outline: 3px solid var(--acento); outline-offset: 2px; }

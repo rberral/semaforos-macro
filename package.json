@@ -1,0 +1,16 @@
+{
+  "name": "semaforos-macro",
+  "version": "1.0.0",
+  "description": "Semáforos del estado macro del mercado (ciclo / bache). Datos con GitHub Actions y web estática en GitHub Pages.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "recolectar": "node scripts/recolectar.js",
+    "construir-sitio": "node scripts/construir-sitio.js",
+    "servir": "node scripts/servir.js"
+  }
+}
