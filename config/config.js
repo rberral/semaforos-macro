@@ -137,7 +137,7 @@ export const FUENTES = {
   fredCsv: 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=',
   // Pendiente de verificar al ejecutar por primera vez: dataset y clave del indicador adelantado (CLI) del G7.
   ocde:
-    'https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI/G7.M.LI.IX._Z.AA.IX._Z.H?startPeriod=2024-01&format=csvfilewithlabels',
+    'https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI/G7.M.LI.IX._T.AA._Z..?startPeriod=2024-01&format=csvfilewithlabels',
   wikipediaComponentes:
     'https://en.wikipedia.org/w/api.php?action=parse&page=List_of_S%26P_500_companies&prop=text&section=1&format=json&formatversion=2',
   // Páginas de TradingEconomics con la tabla "Calendar" (Actual / Previous / Consensus).

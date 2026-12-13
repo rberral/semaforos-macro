@@ -26,8 +26,28 @@ export function interpretar(html, evento) {
     .map((c) => leerFila(c, evento))
     .filter(Boolean)
     .sort((a, b) => a.fecha.localeCompare(b.fecha));
-  if (filas.length === 0) throw new Error('TradingEconomics: no se encontró la tabla de calendario');
-  return filas;
+  if (filas.length > 0) return filas;
+  const deTexto = leerFrase(html, evento);
+  if (deTexto) return [deTexto];
+  throw new Error('TradingEconomics: no se encontró la tabla de calendario ni la frase con el dato');
+}
+
+const NOMBRES_MES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// Respaldo para páginas sin tabla (p. ej. ISM de servicios): lee la frase descriptiva
+// "The ISM Services PMI rose to 55.8 in November 2026 from ...". Se queda con el mes más reciente que aparezca.
+// La fecha de publicación no consta: se usa el día 1 del mes siguiente (la cifra sale a los pocos días).
+function leerFrase(html, evento) {
+  const patron = new RegExp(`(?:${evento.source})[^.]*?\\b(?:to|at)\\s+(?<valor>\\d+(?:\\.\\d+)?)\\s+in\\s+(?<mes>[A-Za-z]+)\\s+(?:of\\s+)?(?<anio>\\d{4})`, 'gi');
+  const lecturas = [...textoPlano(html).matchAll(patron)]
+    .map(({ groups: g }) => ({ valor: Number(g.valor), mes: NOMBRES_MES.findIndex((n) => n.toLowerCase() === g.mes.toLowerCase()), anio: Number(g.anio) }))
+    .filter((l) => l.mes >= 0)
+    .sort((a, b) => a.anio * 12 + a.mes - (b.anio * 12 + b.mes));
+  const ultima = lecturas.pop();
+  if (!ultima) return null;
+  const siguiente = ultima.anio * 12 + ultima.mes + 1;
+  const fecha = `${Math.floor(siguiente / 12)}-${String((siguiente % 12) + 1).padStart(2, '0')}-01`;
+  return { fecha, referencia: NOMBRES_MES[ultima.mes].slice(0, 3), actual: ultima.valor, anterior: null, consenso: null };
 }
 
 // Se conservan las celdas vacías para no confundir "sin consenso" con otra columna.

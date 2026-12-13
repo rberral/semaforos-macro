@@ -23,5 +23,7 @@ export function interpretar(texto) {
     .map((p) => ({ fecha: `${p.periodo}-01`, valor: p.valor }))
     .sort((a, b) => a.fecha.localeCompare(b.fecha));
   if (puntos.length === 0) throw new Error('OCDE: sin observaciones');
+  // La clave de la URL deja libres las dos últimas dimensiones: si devolviera varias series, se mezclarían.
+  if (new Set(puntos.map((p) => p.fecha)).size !== puntos.length) throw new Error('OCDE: la respuesta mezcla varias series');
   return puntos;
 }

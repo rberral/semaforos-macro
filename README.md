@@ -103,7 +103,7 @@ No se necesita ninguno: las fuentes son públicas. Ver `.env.example`.
 
 El código se ha probado con respuestas simuladas, no con las fuentes reales. Al lanzar `npm run recolectar` comprueba en el log:
 
-- **OCDE:** la URL del indicador adelantado compuesto del G7 está en `config/config.js` (`FUENTES.ocde`) y debe confirmarse. Si falla, la luz 9 queda en gris y se puede rellenar a mano.
+- **OCDE:** la URL del indicador adelantado compuesto del G7 está en `config/config.js` (`FUENTES.ocde`) (clave según los filtros que FRED documenta para esa serie; no se ha podido probar desde fuera de GitHub). Si falla, se usa la misma serie de FRED (`G7LOLITOAASTSAM`) y, si también falla, la luz 9 queda en gris y se puede rellenar a mano.
 - **FRED `BAMLH0A0HYM2`:** el diferencial de ICE BofA ha tenido restricciones de licencia en FRED. Si falla, la luz 1 queda en gris.
 - **Wikipedia (componentes del S&P 500):** si cambia el formato de la tabla, las luces 6 y 7 quedan en gris.
 - **Yahoo Finance:** el servicio no es oficial y puede bloquear o cambiar. Los símbolos `^MOVE`, `^BKX` y `^TNX` deben devolver datos.

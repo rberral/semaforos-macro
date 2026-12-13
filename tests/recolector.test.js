@@ -293,3 +293,23 @@ test('recolector: si falla TradingEconomics entero, ISM y NFP quedan en error si
   assert.equal(datos.indicadores.nfpConsenso.estado, 'error');
   assert.equal(datos.indicadores.move.estado, 'ok');
 });
+
+test('TradingEconomics: sin tabla, lee la frase descriptiva y se queda con el mes más reciente', () => {
+  const html = `<div><h1>US Services Growth</h1>
+    <p>The ISM Services PMI rose to 55.8 in November 2026 from 54.5 in October and beating forecasts of 54.5.</p>
+    <ul><li>The ISM Services PMI fell to 54.9 in September 2026 from 55.4 in August.</li>
+    <li>The ISM Services PMI steadied at 53.8 in January 2026, the same as December.</li></ul></div>`;
+  assert.deepEqual(interpretarTe(html, EVENTOS_TE.ismServicios), [
+    { fecha: '2026-12-01', referencia: 'Nov', actual: 55.8, anterior: null, consenso: null },
+  ]);
+  // el año cambia de forma correcta
+  const diciembre = '<p>The ISM Services PMI rose to 54.4 in December 2025 from 52.6 in November.</p>';
+  assert.equal(interpretarTe(diciembre, EVENTOS_TE.ismServicios)[0].fecha, '2026-01-01');
+  // una página sin tabla ni frase sigue dando error claro (p. ej. el NFP, cuya frase no trae esa forma)
+  assert.throws(() => interpretarTe('<p>Non Farm Payrolls decreased by 6 thousand in November.</p>', EVENTOS_TE.nfp), /ni la frase/);
+});
+
+test('OCDE: si la respuesta mezcla varias series se rechaza', () => {
+  const csv = 'TIME_PERIOD,OBS_VALUE\n"2026-09","99.8"\n"2026-09","100.1"\n';
+  assert.throws(() => interpretarOcde(csv), /mezcla varias series/);
+});
