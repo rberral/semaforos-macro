@@ -117,3 +117,11 @@ test('partirEnlaces: la URL de la guía de FactSet se detecta y el punto final n
   assert.deepEqual(partirEnlaces('sin enlaces'), [{ texto: 'sin enlaces' }]);
   assert.deepEqual(partirEnlaces('http://inseguro.es'), [{ texto: 'http://inseguro.es' }]);
 });
+
+test('el aviso de actualización de la portada coincide con la hora programada en el workflow', () => {
+  const ruta = RUTAS_WORKFLOW.find((r) => existsSync(r));
+  const yml = readFileSync(ruta, 'utf-8');
+  const [minuto, hora] = yml.match(/cron: '(\d+) (\d+) \* \* 1-5'/).slice(1);
+  const horaTexto = `${hora}:${minuto}`;
+  assert.match(readFileSync('index.html', 'utf-8'), new RegExp(`lunes a viernes, hacia las ${horaTexto} UTC`));
+});
